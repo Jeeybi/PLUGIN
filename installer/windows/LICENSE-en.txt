@@ -1,0 +1,41 @@
+﻿RIFT - END USER LICENSE AGREEMENT (EULA)
+Version 1.0
+
+Please read this agreement carefully. By installing or using RIFT (the "Software") you agree to these terms. If you do not agree, do not install or use the Software.
+
+1. LICENSE
+Jeeybi (the "Author") grants you a personal, non-exclusive, non-transferable license to install and use the Software on your own computers for personal or commercial music production. One license is for a single user. You may install it on up to [2] computers that you own, as long as only you use it.
+
+2. RESTRICTIONS
+You may not: (a) copy, share, lend, rent, resell or redistribute the Software, its installer or your license key; (b) modify, decompile, reverse engineer or attempt to obtain the source code of the Software; (c) remove or bypass any protection or activation system; (d) use the Software to create a competing product, such as another plugin, sound library or service that reproduces it.
+
+3. YOUR AUDIO
+You keep all rights to the audio you create with the Software. Sounds you generate with RIFT can be used freely in your songs and projects, commercial or not, with no royalties owed to the Author. You are solely responsible for holding the rights to any audio you process with the Software.
+
+4. INTELLECTUAL PROPERTY
+The Software, its design, name, logo, factory presets and documentation are owned by the Author and protected by copyright and intellectual property laws. This license does not transfer any ownership of the Software to you; it only allows you to use it under this agreement.
+
+5. UPDATES
+The Author may offer updates. Unless stated otherwise at the time of purchase, updates to version 1.x are free for license holders.
+
+6. REFUNDS
+Because this is a digital product, refunds are reviewed case by case within [14] days of purchase by writing to [Contacto.prodjeeybi@gmail.com]. If the Software has a technical problem we cannot solve, we will refund your purchase.
+
+7. NO WARRANTY
+The Software is provided "as is", without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose or error-free operation. The Author does not guarantee that the Software will run uninterrupted or be compatible with every audio host (DAW) or configuration.
+
+8. LIMITATION OF LIABILITY
+To the maximum extent permitted by law, the Author shall not be liable for any indirect, incidental or consequential damages, or for loss of data, projects, revenue or profits arising from the use of, or inability to use, the Software. The Author's total liability shall not exceed the price you paid for the license. We recommend keeping backups of your projects.
+
+9. TERMINATION
+This license ends automatically if you breach any of its terms. You must then stop using the Software and delete all copies. The sections on intellectual property, warranty and liability survive termination.
+
+10. GOVERNING LAW
+This agreement is governed by the laws of [México]. Any dispute will be resolved in the competent courts of [México].
+
+11. CONTACT
+Questions or support: [Contacto.prodjeeybi@gmail.com]
+
+Copyright (c) 2026 Jeeybi. All rights reserved.
+
+By clicking "I Agree" you confirm that you have read and accept this agreement.

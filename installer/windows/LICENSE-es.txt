@@ -1,0 +1,41 @@
+﻿RIFT - CONTRATO DE LICENCIA DE USUARIO FINAL (EULA)
+Versión 1.0 
+
+Lee este contrato con atención. Al instalar o usar RIFT (el "Software") aceptas estos términos. Si no estás de acuerdo, no instales ni uses el Software.
+
+1. LICENCIA
+Jeeybi (el "Autor") te concede una licencia personal, no exclusiva e intransferible para instalar y usar el Software en tus propias computadoras, para producción musical personal o comercial. Una licencia es para un solo usuario. Puedes instalarlo en un máximo de [2] computadoras de tu propiedad, siempre que solo tú lo uses.
+
+2. RESTRICCIONES
+No puedes: (a) copiar, compartir, prestar, alquilar, revender ni redistribuir el Software, su instalador ni tu clave de licencia; (b) modificar, descompilar, aplicar ingeniería inversa ni intentar obtener el código fuente del Software; (c) eliminar o eludir cualquier sistema de protección o activación; (d) usar el Software para crear un producto competidor, como otro plugin, librería de sonidos o servicio que lo reproduzca.
+
+3. TU AUDIO
+Conservas todos los derechos sobre el audio que crees con el Software. Los sonidos que generes con RIFT puedes usarlos libremente en tus canciones y proyectos, comerciales o no, sin pagar regalías al Autor. Eres el único responsable de tener los derechos sobre el audio que proceses con el Software.
+
+4. PROPIEDAD INTELECTUAL
+El Software, su diseño, nombre, logotipo, presets de fábrica y documentación son propiedad del Autor y están protegidos por las leyes de derechos de autor y propiedad intelectual. Esta licencia no te transfiere ningún derecho de propiedad sobre el Software; solo te permite usarlo según este contrato.
+
+5. ACTUALIZACIONES
+El Autor puede ofrecer actualizaciones. Salvo que se indique lo contrario al momento de la compra, las actualizaciones de la versión 1.x son gratuitas para quien compró una licencia.
+
+6. REEMBOLSOS
+Por ser un producto digital, los reembolsos se evalúan caso por caso dentro de los [14] días posteriores a la compra, escribiendo a [Contacto.prodjeeybi@gmail.com]. Si el Software tiene un problema técnico que no podamos resolver, te devolveremos tu dinero.
+
+7. SIN GARANTÍA
+El Software se entrega "tal cual", sin garantía de ningún tipo, expresa o implícita, incluyendo garantías de comerciabilidad, de idoneidad para un fin particular o de funcionamiento sin errores. El Autor no garantiza que el Software funcione sin interrupciones ni que sea compatible con todos los programas de audio (DAW) o configuraciones.
+
+8. LIMITACIÓN DE RESPONSABILIDAD
+En la máxima medida permitida por la ley, el Autor no será responsable de daños indirectos, incidentales o consecuentes, ni de pérdida de datos, proyectos, ingresos o ganancias derivados del uso o la imposibilidad de usar el Software. La responsabilidad total del Autor no superará el precio que pagaste por la licencia. Te recomendamos guardar copias de seguridad de tus proyectos.
+
+9. TERMINACIÓN
+Esta licencia termina automáticamente si incumples cualquiera de sus términos. En ese caso debes dejar de usar el Software y eliminar todas sus copias. Las secciones sobre propiedad intelectual, garantía y responsabilidad siguen vigentes después de la terminación.
+
+10. LEY APLICABLE
+Este contrato se rige por las leyes de [México]. Cualquier disputa se resolverá ante los tribunales competentes de [México].
+
+11. CONTACTO
+Dudas o soporte: [Contacto.prodjeeybi@gmail.com]
+
+Copyright (c) 2026 Jeeybi. Todos los derechos reservados.
+
+Al pulsar "Acepto" confirmas que has leído y aceptas este contrato.

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Idioma por defecto = Espanol (se ejecuta solo si el usuario marco la opcion)
+CONSOLE_USER=$(stat -f%Su /dev/console)
+USER_HOME=$(dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory | awk '{print $2}')
+DIR="$USER_HOME/Library/Application Support/RIFT"
+mkdir -p "$DIR"
+cat > "$DIR/RIFT.settings" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PROPERTIES>
+  <VALUE name="language" val="es"/>
+</PROPERTIES>
+XML
+chown -R "$CONSOLE_USER" "$DIR"
+exit 0

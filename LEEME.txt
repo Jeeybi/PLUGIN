@@ -1,0 +1,358 @@
+REVERSEVERB - Plugin de reverb inversa (uso personal)
+
+COMO USARLO
+- Pon el plugin en una pista del mezclador.
+- Captura: pulsa Capture y dale a PLAY en FL Studio, luego Stop capture.
+  O activa "Auto capture on Play": graba solo desde que das Play hasta que paras.
+- El resultado aparece en la forma de onda (violeta = subida, cian = sonido original).
+- Play reproduce el audio capturado (la fuente). Preview reproduce el resultado. Ambos con FL Studio en reproduccion.
+- Source: Vocal ignora soplidos suaves y recorta graves bajo 80 Hz en la subida; Instrument deja pasar todo y usa solo Low cut.
+- Preview (con FL Studio en reproduccion) para oirlo.
+- BPM: por defecto toma el de FL Studio; desmarca "BPM from FL Studio" para escribirlo a mano. Elige tambien el compas.
+- Por defecto el resultado es SOLO la subida (sin el sonido original): arrastrala justo antes de tu voz.
+  Marca "Include original sound" si quieres la subida mas el original.
+- Ajusta Length, Size, Tone, Width, Curve, Low cut, Tremolo y Depth. La forma de onda se actualiza sola.
+- Presets: elige uno de la lista, o guarda/carga los tuyos con Save y Load.
+- Export WAV guarda el archivo en Documentos\RIFT.
+- Drag to DAW: arrastra desde la zona violeta hacia la lista de reproduccion.
+  (Puede no funcionar en todos los DAW; si falla, usa Export WAV.)
+
+COMPILAR (VS Code)
+1. Ctrl+Shift+P -> CMake: Build  (con la variante Release)
+2. Copia build\ReverseVerb_artefacts\Release\VST3\RIFT.vst3 a
+   C:\Program Files\Common Files\VST3  (con FL Studio cerrado).
+
+
+--------------------------------------------------------------
+NOVEDAD: NUEVO DISEÑO VISUAL (estilo plugin comercial)
+--------------------------------------------------------------
+- Ventana mas grande (900 x 792 en esta version) con forma de onda brillante: la subida
+  inversa en violeta/magenta con un destello en el punto donde entra la voz.
+- Perillas con brillo, medidores IN / OUT, botones tipo pastilla.
+- SOURCE ahora son dos botones: VOCAL / INSTRUMENT.
+- Tempo sync, BPM, compas y Length agrupados en TIMING.
+- Boton grande DRAG TO DAW (se ilumina cuando ya hay un resultado).
+- Se quito el logo "Made with JUCE" de la esquina.
+
+Para actualizar: copia estos archivos sobre tu carpeta del proyecto
+(sustituye los existentes): CMakeLists.txt y la carpeta Source completa.
+Luego en VS Code: CMake: Delete Cache and Reconfigure -> Build.
+
+--------------------------------------------------------------
+NOVEDAD: SELECCIONAR LA PARTE DE LA CAPTURA
+--------------------------------------------------------------
+- Arriba aparece la voz capturada. Arrastra con el mouse para elegir
+  solo la frase que quieres (recuadro violeta SELECTED).
+- Arrastra los bordes para ajustar, arrastra dentro para mover,
+  doble clic para volver a seleccionar todo.
+- PLAY, PREVIEW y DRAG TO DAW usan solo la parte seleccionada.
+- Al hacer una captura nueva, la seleccion se reinicia.
+
+--------------------------------------------------------------
+NOVEDAD: TEMAS VISUALES
+--------------------------------------------------------------
+Arriba a la derecha hay un selector THEME. Solo cambia la estetica
+(el sonido no cambia) y se guarda con el proyecto de tu DAW.
+Temas: RIFT (por defecto), Orbit, Carbon, Toxic, Crystal, Frost, Crimson.
+- Los valores ahora se ven dentro de cada perilla.
+- Flechas < > junto a PRESET para pasar de preset en preset.
+
+--------------------------------------------------------------
+NOVEDADES: ARRASTRAR AUDIO, YA NO DEPENDE DEL CANAL, VENTANA AJUSTABLE
+--------------------------------------------------------------
+- Arrastra cualquier archivo de audio (clip, one-shot, bombo, snare...) desde
+  el explorador de FL Studio (o del Explorador de Windows) y sueltalo sobre
+  el plugin. Se carga como si lo hubieras capturado: puedes seleccionar la
+  parte, usar Play, Preview y Drag to DAW.
+  Formatos: WAV, AIFF, FLAC, OGG, MP3.
+- Para bombos y one-shots usa SOURCE = INSTRUMENT (VOCAL corta los graves
+  por debajo de 80 Hz).
+- Ya no necesitas mandar audio al canal del mixer para que funcione:
+  basta con soltar el archivo en el plugin. Capture sigue disponible si
+  quieres grabar lo que pasa por el canal.
+- Si en FL Studio no oyes el Preview con el canal vacio, abre el engranaje
+  del plugin (arriba a la izquierda) y desactiva "Smart disable".
+- Cambia el tamaño arrastrando la esquina inferior derecha. El tamaño se
+  guarda con el proyecto.
+
+--------------------------------------------------------------
+NOVEDADES: MAS CONTROLES, A/B, LOOP, AYUDAS
+--------------------------------------------------------------
+- FADE IN: entrada mas suave al comienzo de la subida.
+- GAP: silencio (en milisegundos) justo antes de que entre el sonido.
+- A / B (arriba): guarda dos ajustes y alterna entre ellos para comparar.
+  B empieza como copia de A.
+- LOOP: repite la vista previa.
+- Doble clic en una perilla la devuelve a su valor original.
+- Pasa el mouse sobre cualquier control para ver una ayuda corta.
+- Los archivos exportados / arrastrados ahora llevan un nombre util,
+  por ejemplo "kick_Reverse_120bpm.wav".
+- Los medidores IN/OUT tienen marca de pico.
+
+--------------------------------------------------------------
+NOVEDAD GRANDE: FX LAB (efectos creativos dentro del plugin)
+--------------------------------------------------------------
+Ya no es solo un riser: todo se hace sin salir del plugin. Captura o
+arrastra un audio, elige un MODO y mueve las pestañas.
+
+MODO (arriba del panel de efectos)
+- RISER:     subida de reverb inversa que termina donde empieza tu sonido.
+- THROW:     tu sonido con los efectos + una cola de reverb y ecos al final.
+- PROCESSED: tu sonido solo con la cadena de efectos (sin cola de reverb).
+
+PESTAÑAS (un punto "•" indica que ese efecto esta activo)
+- SPACE:  Size, Tone, Width, Low cut y Reverb Mix (cola de reverb en THROW).
+- RISER:  Curve, Fade in, Gap, Depth (solo modo RISER).
+- PITCH:  Pitch (-24 a +24 semitonos), Formant, y HARMONY (octavas, quinta,
+          terceras, power stack) con su volumen.
+- DIST:   Soft, Trap, Fold, Crush + Drive, Tone, Mix.
+- MOD:    Flanger, Chorus, Robot (voz de robot), Auto-Pan + Amount y Rate.
+- FILTER: Low Pass, High Pass, Telephone, Sweep Up, Sweep Down + Cutoff y Resonance.
+- TIME:   Reverse, Tape Stop, Tape Start, Stutter, Stutter Rise + Amount.
+- DELAY:  Throw 1/4, 1/8, 1/8 con puntillo, Ping-Pong 1/8 y 1/4 (sincronizados
+          al tempo) + Feedback, Mix y Tone.
+OUTPUT queda fijo a la derecha, siempre visible.
+
+- Length ahora incluye 2 Bars y 4 Bars.
+- Con SOURCE = VOCAL el cambio de tono conserva el caracter de la voz
+  (formantes). Con INSTRUMENT el sonido cambia de tono como un sampler.
+- Hay 33 presets en total, 27 nuevos (menu PRESET): Vocal Throw, Ping-Pong Throw, Dotted Echo,
+  Ad-lib Emphasis, Trap Distortion, Formant -4 + Dist, Robot Voice, Telephone,
+  Radio Crush, Harmony Stack, Octave Doubler, Tape Stop, Stutter Out,
+  Filter Sweep Up, Reverse Vocal, Reverse Echo Riser... y mas.
+  Cada preset reinicia todo antes de aplicarse (no se mezclan ajustes).
+- Los efectos se aplican en este orden: PITCH/HARMONY -> DIST -> MOD -> FILTER
+  -> TIME -> DELAY -> (RISER / THROW / PROCESSED).
+- Los efectos se calculan al soltar la perilla (puede tardar una fraccion de
+  segundo con harmonias en audios largos).
+
+--------------------------------------------------------------
+NOVEDAD: MIS PRESETS (carpetas dentro del plugin)
+--------------------------------------------------------------
+- SAVE (arriba a la derecha): escribe un nombre y elige una carpeta
+  existente, o escribe una carpeta nueva (por ejemplo "Trap", "Voces", "Risers").
+- LOAD: abre tu lista de presets organizada por carpetas. Haz clic en uno
+  para cargarlo. Abajo tienes "Delete a preset..." para borrar y
+  "Open presets folder" para abrir la carpeta en el explorador.
+- Se guardan en Documentos\RIFT\Presets. Para compartirlos, copia
+  los archivos .rvpreset (y las subcarpetas) a esa misma ruta en otra PC.
+- Un preset guarda todos los ajustes de sonido, pero no el audio ni el tema visual.
+
+--------------------------------------------------------------
+NOVEDAD: VINETAS DE AYUDA PARA PRINCIPIANTES
+--------------------------------------------------------------
+- Deja el mouse quieto medio segundo sobre CUALQUIER control (perillas,
+  botones, pestañas, modos, medidores, formas de onda) y aparece una mini
+  vineta con el nombre y una explicacion corta y clara de lo que hace.
+- Los textos estan escritos en lenguaje sencillo, con ejemplos.
+
+--------------------------------------------------------------
+NOVEDAD: IDIOMA (ENGLISH / ESPAÑOL) E INTRO CON TUTORIAL
+--------------------------------------------------------------
+- Abajo a la derecha hay un selector de idioma: English / Español.
+  Por defecto el plugin arranca en ingles. Al elegir Español, todo
+  (botones, perillas, ayudas, mensajes, tutorial) cambia y se recuerda
+  para la proxima vez que abras el plugin.
+- La primera vez que abres el plugin aparece una intro de bienvenida
+  con un mini tutorial de 6 pasos que senala cada parte del plugin.
+  En la primera tarjeta tambien puedes elegir el idioma.
+  Puedes OMITIR (SKIP) en cualquier momento, o ir con SIGUIENTE / ATRAS.
+- El boton "?" (abajo, junto al idioma) vuelve a mostrar el tutorial cuando quieras.
+- Los nombres de los presets de fabrica tambien cambian de idioma.
+- Los ajustes (idioma y si ya viste el tutorial) se guardan en:
+  C:\Users\TU_USUARIO\AppData\Roaming\RIFT\RIFT.settings
+  (borra ese archivo para ver la intro de nuevo como la primera vez).
+
+CAPTURA RAPIDA (NUEVO)
+1) Pulsa CAPTURE en el plugin (queda "armado").
+2) Dale PLAY en FL Studio desde el inicio (modo PAT o SONG).
+3) Empieza a grabar solo; al dar STOP en FL termina y calcula el resultado.
+No hace falta recortar el clip ni hacerlo unico. Requisito: el audio debe pasar por
+el mismo canal del mezclador donde esta el plugin.
+
+PRESETS POR SECCIONES (NUEVO)
+La lista de presets esta organizada en: Risers, Throws & Delays, Vocal FX, Creative FX y Transitions
+(en espanol: Risers, Throws y delays, FX de voz, FX creativos, Transiciones). Las flechas < > recorren toda la lista.
+
+BOTON CLEAR / BORRAR (NUEVO)
+Borra el sonido capturado y el resultado para empezar de nuevo.
+Si la captura queda en silencio, el plugin avisa que no llega audio a su canal del mezclador.
+
+MODO SIMPLE / AVANZADO (NUEVO)
+- Al abrir el plugin se ve el modo SIMPLE (por defecto): preset, captura, modo, duracion, 4 perillas, salida,
+  CAPTURAR / BORRAR / PREVIA / EXPORTAR / ARRASTRA AL DAW.
+- Abajo a la derecha, junto al "?", estan los botones SIMPLE y AVANZADO. AVANZADO muestra todo
+  (pestanas de efectos, tempo, fuente, A/B, tema, guardar/cargar presets).
+- El plugin recuerda el ultimo modo elegido (clave uiMode en el archivo de ajustes).
+
+COMO CREAR EL INSTALADOR (.exe) EN WINDOWS
+1) Compila en Release (Build).
+2) Doble clic en CREAR-INSTALADOR.bat (en la carpeta del proyecto). Si falta NSIS, lo instala solo con winget.
+3) Tu instalador queda en installer\windows\RIFT-Setup-1.1.0.exe  <- ESE es el que se vende.
+Para probar sin instalador: doble clic en INSTALAR-RAPIDO.bat.
+
+MEJORA DE CALIDAD DE LOS EFECTOS (NUEVO)
+- Reverb: nuevo motor estilo reverbs de estudio (VintageVerb): pre-delay, reflexiones tempranas, difusion
+  con allpass modulados, FDN de 8 lineas con retardos modulados, amortiguacion de agudos y graves.
+  Cola 2x mas densa, estereo sin fase rara, la duracion elegida se respeta.
+- Reverb mix (modo Throw): ahora se mezcla por nivel real; a 60 % la cola arranca casi tan fuerte como la voz.
+- Distorsion: sobremuestreo 4x (sin aliasing), 4 tipos con caracter propio (Soft valvula, Trap duro, Fold plegador, Crush).
+- Flanger a traves de cero y Chorus de 3 voces (ensemble), Robot (anillo + peine), Auto-pan con mas profundidad.
+- Filtro: 24 dB/oct con resonancia saturada tipo analogico; barridos con mas "voz".
+- Delay de cinta: filtros en cada repeticion, saturacion suave y wow/flutter.
+- Armonias: voces mas gruesas (chorus suave) y mas presentes.
+
+==================================================
+AI ENHANCE (MEJORA CON IA) - OPCIONAL
+==================================================
+Boton "AI ENHANCE" junto a los modos. Viene APAGADO. Solo cuando lo enciendes:
+ 1) Si la fuente es VOCAL: una red neuronal (RNNoise) quita el ruido de fondo
+    de tu grabacion ANTES de aplicar los efectos.
+ 2) En cualquier fuente: un pulido inteligente del resultado final (equilibra
+    graves/medios/agudos, suaviza lo estridente y ajusta el volumen).
+Apagado, no se usa nada de esto. Procesa al calcular el resultado (1-3 s).
+Nota honesta: la red neuronal es solo para voz; el pulido es procesado adaptativo.
+
+Para compilar: copia CMakeLists.txt y la carpeta Source completa (incluye Source\rnnoise).
+RNNoise (c) Xiph.Org, licencia BSD-3: ver Source\rnnoise\COPYING-RNNOISE.txt.
+Si distribuyes el plugin, incluye ese aviso (por ejemplo en tu documentacion).
+
+AI ENHANCE v2 (sonido mas natural): la limpieza de ruido ahora conserva el aire
+natural de los agudos y deja un poco de suelo de ruido (sin silencios digitales),
+y el pulido final es mas suave (correccion de tono max. +-2 dB, compresion
+de asperezas 2:1 y subida de volumen moderada, sin aplastar la dinamica).
+
+REVERB MIX EN RISER Y EFECTOS ON/OFF
+- REVERB MIX ahora funciona tambien en modo RISER (aparece en la pestana RISER y en
+  el modo sencillo). 60 % = nivel de siempre, 0 % = casi nada, 100 % = mucha reverb.
+- Cada pestana PITCH, DIST, MOD, FILTER, TIME y DELAY tiene un interruptor
+  "EFECTO ACTIVO": apagado, ese efecto no se aplica (sus ajustes se conservan).
+- Las pestanas SPACE y RISER tienen "REVERB ACTIVA": apagada, el modo RISER se convierte en
+  tu sonido al reves (con curva, fundido, hueco y tremolo) y el modo THROW no lleva cola
+  de reverb (queda solo el sonido con los efectos).
+
+REVISION DE PERILLAS Y PRESETS
+- TONE (reverb): ahora inclina el tono del sonido de forma clara (oscuro <-> brillante),
+  incluso con duraciones cortas. En una prueba el brillo paso de 650 Hz a 6000 Hz.
+- Risers sin el sonido original: ya no salen 5 dB mas bajos que los demas presets.
+- Proteccion de volumen: los sonidos muy saturados se limitan a -11 dBFS de volumen medio
+  para que no suenen 10 dB mas fuertes que el resto.
+- Delay feedback: maximo 85 % (antes 95 %) para evitar colas de 10+ segundos.
+- CUTOFF se ve atenuado en Telephone y en los barridos (no lo usan).
+- Presets: Telephone menos saturado, Radio Crush ahora es distinto (filtro + crush fuerte),
+  Reverse Echo Riser mas corto (7 s en vez de 9 s).
+
+TIPOGRAFIA NUEVA (INTER)
+Todo el texto del plugin usa ahora la tipografia Inter (incluida dentro del plugin, se ve igual en cualquier PC).
+Los mensajes de ayuda (tooltips) son mas grandes (letra 14.5), con mas contraste y mas anchos.
+Inter es de codigo abierto (licencia SIL OFL): ver Source\LICENSE-Inter.txt. Si repartes el plugin,
+incluye ese aviso junto al de RNNoise.
+
+=== ANIMACIONES Y DETALLES VISUALES ===
+- Botones e interruptores: transicion suave al pasar el raton y al activarse (el interruptor desliza).
+- Perillas: brillo al pasar el raton y un anillo de pulso cuando cambian solas (preset o automatizacion).
+- Onda de resultado: se "dibuja" de izquierda a derecha con un borde luminoso al aparecer.
+- Logo: halo que late con el volumen de entrada/salida.
+- Particulas suaves flotando en el fondo; se aceleran con el sonido.
+
+- Modo SIMPLE: ahora tambien tiene el selector THEME en la cabecera.
+
+=== PERSONALIDAD ANIMADA POR THEME ===
+Cada theme tiene sus propias particulas de fondo y luces en las perillas (solo visual):
+- RIFT: estrellas titilantes; la punta de las perillas respira.
+- Orbit: polvo lunar en orbita; una pequena luna gira alrededor de cada perilla.
+- Carbon: destellos metalicos; un brillo cruza el borde de las perillas.
+- Toxic: burbujas verdes que suben; aro radiactivo que pulsa.
+- Crystal: esquirlas de cristal que centellean; chispas en las perillas.
+- Frost: nieve cayendo; brillo helado suave.
+- Crimson: brasas que suben; luz de llama que parpadea en las perillas.
+
+=== RENDIMIENTO / ANIMACIONES ===
+- Nuevo selector "Anim" (abajo a la derecha, junto al idioma): Total / Ligera / No. Se recuerda entre sesiones.
+  Total = todos los efectos. Ligera (por defecto) = menos particulas y sin luces animadas en las perillas. No = sin animaciones.
+- El fondo de cada theme se dibuja una sola vez y se guarda en una imagen.
+- Las animaciones se pausan si la ventana del plugin no se ve.
+- En "No" el temporizador baja a 20 Hz y no se dibuja nada animado.
+
+=== ANIM: DIFERENCIA ENTRE TOTAL Y LIGERA ===
+- Ligera: pocas particulas (7), transiciones suaves, aro luminoso en botones activos o con el mouse encima.
+- Total: 32 particulas, luces animadas en las perillas, halo del logo y un punto luminoso con estela que recorre el contorno de los botones activos y de los que tocas.
+- No: sin animaciones.
+
+- Theme Frost: las descripciones (globos de ayuda) ahora usan texto claro sobre su fondo oscuro.
+
+=== PERSONALIDAD COMPLETA POR THEME (modo Anim: Total) ===
+Cada theme ahora tiene efectos propios en: punto del contorno de botones, logo, onda de resultado y un efecto ambiente de fondo.
+- Default: punto blanco; logo que late y gira; pulso de luz que cruza la onda; onda de choque que sale del logo.
+- Orbit: luna en los botones; luna orbitando el logo; ondas circulares desde el impacto; satelite que recorre el anillo del planeta.
+- Carbon: chispa cuadrada rapida; logo ecualizador que rebota; reflejo metalico sobre la onda; destello diagonal de metal.
+- Toxic: punto verde que late y salta con glitch; logo que pulsa; radar sobre la onda; linea de escaneo que baja por la ventana.
+- Crystal: estrella de cuatro puntas; logo que gira; chispas sobre los picos de la onda; haz prismatico.
+- Frost: copo suave; barras del logo con ondulacion lenta; brillo helado sobre la onda; aurora en el borde superior.
+- Crimson: chispa de fuego que tiembla; logo que parpadea como llama; zona de impacto que arde y lanza brasas; calor que sube desde abajo.
+
+=== OPTIMIZACION DE ANIMACIONES (v2) ===
+- Botones, perillas, selectores y la onda se guardan como imagen: al animar el fondo ya no se recalculan.
+- Los efectos de la onda viven en una capa transparente aparte (no se redibuja la onda en cada cuadro).
+- Solo se redibuja la zona por donde pasa cada efecto; las partes fuera de esa zona se omiten.
+- Vigilante de rendimiento: si la interfaz va lenta de forma sostenida (unos 2 segundos), baja sola de Total a Ligera
+  y de Ligera a No. No cambia tu ajuste guardado; al reabrir el plugin vuelve a tu opcion.
+
+=== TAMANO DEL PLUGIN ===
+- Nuevo boton con el porcentaje (abajo a la derecha, junto a "Anim"): 80%, 90%, 100%, 110%, 125%, 150% (maximo).
+- "Establecer tamano actual como predeterminado": los plugins nuevos que abras empiezan con ese tamano.
+- "Restablecer tamano predeterminado a 100%".
+- Los proyectos ya guardados conservan el tamano con el que los dejaste. Tambien se puede arrastrar la esquina inferior derecha.
+
+=== ANIMACIONES MAS FLUIDAS (v3) ===
+- El movimiento ahora se calcula con el tiempo REAL transcurrido (antes avanzaba "un paso por cuadro"), asi no se ve a tirones
+  aunque Windows entregue los cuadros de forma irregular.
+- En Total el temporizador de la interfaz va a 60 Hz (la logica del plugin sigue a 30 Hz); particulas, efectos de fondo y logo
+  se actualizan unas 30 veces por segundo, perillas y onda unas 20-25.
+- Boton "FPS" (esquina inferior izquierda): al activarlo muestra en el mismo boton los FPS reales de la interfaz en vivo ("60 FPS"). Ya no hace falta Shift + clic.
+
+=== FPS DE LAS ANIMACIONES ===
+El selector "Anim" ahora tiene, en este orden: "∞ FPS" (ilimitados: sigue la frecuencia del monitor, 60/120/144 Hz...), 60 FPS, 30 FPS y No (sin animaciones).
+Se recuerda entre sesiones. Los ajustes viejos (45 FPS / Ligera) pasan solos a 60 FPS.
+El vigilante baja solo si el equipo no aguanta: ∞ -> 60 -> 30 -> No (temporal, no se guarda).
+Nota: el simbolo ∞ viene incluido en la tipografia Inter embebida (se regenero el subconjunto).
+
+- Tutorial: dos pasos nuevos (Tamano de la ventana y Animaciones/FPS).
+
+=== TUTORIALES ===
+- Tutorial principal: nuevo paso "AI ENHANCE" (despues de elegir el modo).
+- Mini tutorial de AVANZADO: aparece una sola vez, la primera vez que se pulsa ADVANCED, y explica SOLO lo nuevo:
+  pestanas de efectos, interruptor ON/OFF de cada efecto, A/B + SAVE/LOAD, Timing/Source/Motion/Options y PLAY/LOOP.
+  No se muestra si el tutorial principal esta abierto. El boton ? repite el tutorial principal.
+  Para volver a verlo durante pruebas: borrar la linea advTutorialSeen del archivo de ajustes del plugin.
+
+=== ACERCA DE ===
+Boton "i" (junto al "?", abajo a la derecha): muestra RIFT by @Jeeybi.flp, la version (sale de CMakeLists.txt: project(... VERSION x.y.z)), creditos de RNNoise e Inter y derechos. Para cambiar la version, edita ese numero en CMakeLists.txt.
+
+=== RENOMBRADO A RIFT ===
+- El plugin ahora se llama RIFT: archivo RIFT.vst3, nombre en el DAW "RIFT", instalador RIFT-Setup-1.0.0.exe (installer\windows\RIFT.nsi).
+- Carpetas de datos nuevas: Documentos\RIFT (export y presets) y %APPDATA%\RIFT\RIFT.settings.
+- Internamente el proyecto de CMake sigue llamandose ReverseVerb, por eso la ruta de compilacion sigue siendo build\ReverseVerb_artefacts\Release\VST3\RIFT.vst3.
+- Si tenias ReverseVerb.vst3 instalado, borralo de C:\Program Files\Common Files\VST3 para que no aparezcan dos plugins. Tus presets viejos: copialos de Documentos\ReverseVerb\Presets a Documentos\RIFT\Presets.
+
+=== THEME FAVORITO ===
+Estrella junto al selector THEME: al pulsarla, el theme actual queda como favorito y se usa en cada RIFT nuevo que se abra (se guarda en %APPDATA%\RIFT\RIFT.settings). Pulsar otra vez la quita (vuelve a Default). Los proyectos guardados mantienen el theme con el que se guardaron.
+
+=== IA ASSIST (V27) ===
+Con el boton MEJORA CON IA encendido, RIFT escucha en menos de un segundo lo que entra y lo que sale, y ajusta cada funcion:
+- Lee lo que quieres hacer con tus ajustes: subida corta, subida larga, throw de reverb o de ecos, radio/filtrado, textura sucia, barrido, amplio y sonador. Aparece arriba de la onda como "Quieres: ...".
+- Escucha el sonido: voz o instrumento, ritmo rapido o notas sostenidas, brillo, tipo de ataque, tono y BPM ("IA escucho: ...").
+- Riser: union con tu sonido segun el ataque (suave = cruce largo, golpe = corto y deja espacio al golpe), brillo continuo con tu voz, la tension crece hacia el final en subidas largas, imagen estereo que aterriza como tu sonido.
+- Throw: pre-delay a tempo para que la cola no tape la palabra, cola que baja mientras hay voz, de-esser y control de respiraciones en lo que entra a la reverb.
+- Processed: equilibrio de tono y control de asperezas; si elegiste un color a proposito (radio, distorsion, barrido) la IA lo respeta y no lo "corrige".
+- Revisa lo que sale: compatibilidad mono, asperezas nuevas y clics en las uniones (solo en lo que crea el plugin; tu audio original no se toca).
+- Ruido de fondo: la limpieza neuronal solo se usa si de verdad hay siseo; en voces limpias no se aplica (no apaga el brillo).
+Todo lo que hizo aparece abajo de la onda ("IA ajusto: ...") y completo al pasar el mouse sobre la onda.
+
+=== VERSION 1.1.0 (V28): CUADRE A TEMPO MEJORADO ===
+- La version del plugin ahora es 1.1.0 (CMakeLists.txt, instalador de Windows y de Mac). El instalador sale como RIFT-Setup-1.1.0.exe / .pkg y se instala encima de la 1.0.0 sin perder proyectos ni presets.
+- Compas del DAW: si el DAW informa el compas (3/4, 6/8, etc.) y donde empieza cada compas, RIFT lo usa solo. El selector de compas de RIFT queda como respaldo para los DAW que no lo informan.
+- Captura con el DAW parado: ahora el archivo tambien queda a tempo. RIFT redondea a tiempos enteros con silencio al inicio y te dice "pon el inicio del archivo 1 compas antes de donde entra tu sonido" (o los tiempos que toquen). Con la cuadricula activa, queda exacto.
+- Si cambias el tempo del DAW despues de capturar, RIFT avisa: "Cambio el tempo - captura de nuevo".
+- Si tu sonido esta al inicio de la cancion y la subida no cabe antes del compas 1, te pide moverlo un compas despues.
+- Probado con la voz de Benja simulando el DAW: 4/4, 3/4, cuadricula con desfase y DAW parado; el riser termina donde entra la voz.

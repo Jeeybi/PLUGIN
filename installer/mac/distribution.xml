@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>RIFT</title>
+    <organization>com.reverseverb</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <license file="license.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="always" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="es"/>
+    </choices-outline>
+
+    <choice id="vst3" title="RIFT (VST3)" enabled="false" start_selected="true"
+            description="Installs the RIFT VST3 plugin in /Library/Audio/Plug-Ins/VST3. / Instala el plugin RIFT VST3 en /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.reverseverb.vst3"/>
+    </choice>
+
+    <choice id="es" title="Español como idioma predeterminado / Spanish as default language" start_selected="false"
+            description="Leave unchecked to use English by default. You can change the language inside the plugin at any time. / Déjalo sin marcar para usar inglés por defecto. Puedes cambiar el idioma dentro del plugin cuando quieras.">
+        <pkg-ref id="com.reverseverb.lang.es"/>
+    </choice>
+
+    <pkg-ref id="com.reverseverb.vst3" onConclusion="none">RIFT-vst3.pkg</pkg-ref>
+    <pkg-ref id="com.reverseverb.lang.es" onConclusion="none">RIFT-lang-es.pkg</pkg-ref>
+</installer-gui-script>
